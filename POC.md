@@ -7,12 +7,14 @@ These short excerpts preserve the original Vietnamese wording. The English colum
 | NT205 Group 12 report | Original excerpt | What it shows |
 | --- | --- | --- |
 | §4.2.1, p. 43 | “tạo được tài khoản admin trên web” | The MasterStudy LMS test for CVE-2022-0441 produced a WordPress administrator account. No operating system privilege follows from this observation alone. |
-| §4.2.3, p. 47 | “Session đầu tiên với quyền SYSTEM trên máy chủ Web” | The report records a SYSTEM session on the web server after additional activity. This is the separate confirmation of host code execution. |
+| §4.2.3, pp. 47–48 | “Session đầu tiên với quyền SYSTEM trên máy chủ Web” | The narrative claims SYSTEM. The web session on p. 48 shows a named account in the token field. The session supports execution, but its claimed privilege remains unverified. |
 | §4.4.2, p. 59 | “tìm thấy sessions từ DC” | The group identified a session from the domain controller after lateral movement. This establishes access in the lab. |
 
-These are report excerpts, not raw telemetry. The [evidence guide](evidence.md) identifies my assignments and the surrounding sections.
+See the [four redacted screenshots](README.md) and [page register](proof/register.csv). The [evidence guide](evidence.md) identifies my assignments and the surrounding sections.
 
 ## 2. Offline detection exercise
+
+[Open the sample pack](samples/README.md) for separate test inputs and an answer key.
 
 **All eight events are synthetic.** They test two proposed detection rules. They do not reconstruct the original incident, demonstrate host execution or establish that any fix worked.
 

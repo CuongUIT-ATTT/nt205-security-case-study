@@ -1,0 +1,5 @@
+event_id,time_utc,source,event,subject,previous_role,current_role,approval,origin,outcome
+E01,09:00:00,WordPress,role_change,DemoA,Subscriber,Editor,approved,web,success
+E02,09:01:00,WordPress,role_change,DemoB,Editor,Administrator,approved,web,success
+E03,09:02:00,WordPress,role_change,DemoC,Subscriber,Administrator,missing,web,success
+E04,09:03:00,WordPress,role_change,DemoD,Editor,Administrator,missing,web,denied

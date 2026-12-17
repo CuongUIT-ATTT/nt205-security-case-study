@@ -1,0 +1,5 @@
+event_id,time_utc,source,event,subject,previous_role,current_role,approval,origin,outcome
+E05,09:04:00,Directory,sign_in,DemoE,NA,Administrator,NA,admin_station,success
+E06,09:05:00,Directory,sign_in,DemoF,NA,Standard,NA,web,success
+E07,09:06:00,Directory,sign_in,DemoG,NA,Administrator,NA,web,denied
+E08,09:07:00,Directory,sign_in,DemoH,NA,Administrator,NA,web,success
