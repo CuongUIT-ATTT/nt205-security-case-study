@@ -1,5 +1,0 @@
-evidence_id,task,pdf_page,section,file,visible_result,limitation
-WP,AD4,43,4.2.1,wordpress.png,Administrator role reported,No independent dashboard confirmation
-WEB,AD4,48,4.2.3,web.png,Active session and identity field labels,Named account in source conflicts with SYSTEM claim on page 47
-CLIENT,AD5,56,4.3.3,client.png,Active Windows client session,Host context depends on original caption
-DC,AD6,59,4.4.2,directory.png,Live SYSTEM session on controller row,Does not establish web server privilege

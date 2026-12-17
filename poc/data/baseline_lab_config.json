@@ -1,0 +1,30 @@
+{
+  "metadata": {
+    "profile": "synthetic_baseline_pre_hardening",
+    "synthetic_fixture": true,
+    "live_lab_retest": false,
+    "note": "Synthetic baseline modeled on control gaps discussed in NT205 Group 12 report (§3.3 and §5.2)."
+  },
+  "wordpress": {
+    "masterstudy_lms_installed": true,
+    "masterstudy_lms_version": "2.7.5",
+    "disallow_file_edit": false,
+    "unapproved_admin_accounts": 1
+  },
+  "web_host": {
+    "service_runs_as_admin": true,
+    "script_interpreter_spawn_restricted": false
+  },
+  "network_and_endpoints": {
+    "dmz_to_lan_admin_ports_blocked": false,
+    "mshta_wscript_restricted_for_standard_users": false
+  },
+  "active_directory": {
+    "laps_enabled": false,
+    "routine_users_in_domain_admins": 1,
+    "privileged_sign_in_restricted_to_admin_station": false
+  },
+  "monitoring": {
+    "siem_rules_enabled": []
+  }
+}

@@ -1,3 +1,0 @@
-rule,event_id,time_utc,source,event,subject,previous_role,current_role,approval,origin,outcome
-R1,E03,09:02:00,WordPress,role_change,DemoC,Subscriber,Administrator,missing,web,success
-R2,E08,09:07:00,Directory,sign_in,DemoH,NA,Administrator,NA,web,success

@@ -1,0 +1,120 @@
+# Defensive Detection Rules (Sigma-Style Specification)
+# Scope: Synthetic offline telemetry aligned with NT205 Group 12 report (§§5.1-5.2, pp. 64-69)
+# Status: Proposed defensive rules — validated against synthetic fixtures only.
+
+rules:
+  - id: R1
+    title: Unapproved WordPress Administrator Role Assignment
+    layer: WordPress Application
+    mitre_tactic: TA0001 (Initial Access)
+    mitre_technique: T1190 (Exploit Public-Facing Application)
+    report_ref: "§4.2.1 (pp. 41-43), §5.2.1 (p. 67)"
+    severity: high
+    logsource:
+      product: wordpress
+      service: audit
+    detection:
+      selection:
+        event_type: role_change
+        new_role: Administrator
+        outcome: success
+      condition_unapproved:
+        approval_status: missing
+      boundary_note: >
+        Establishes unauthorized WordPress application privilege only.
+        Does NOT by itself indicate operating-system code execution.
+
+  - id: R2
+    title: WordPress Dashboard Theme or Plugin File Modification
+    layer: WordPress Application
+    mitre_tactic: TA0002 (Execution)
+    mitre_technique: T1059 (Command and Scripting Interpreter)
+    report_ref: "§4.2.2 (pp. 43-47), §5.2.1 (p. 67)"
+    severity: high
+    logsource:
+      product: wordpress
+      service: audit
+    detection:
+      selection:
+        event_type: theme_file_edit
+        outcome: success
+        disallow_file_edit_expected: true
+      boundary_note: >
+        Signals a configuration gap (DISALLOW_FILE_EDIT disabled) that can bridge
+        application admin access toward host-level execution.
+
+  - id: R3
+    title: Web Server Worker Spawning Script Interpreter
+    layer: Web Server Host
+    mitre_tactic: TA0002 (Execution)
+    mitre_technique: T1059.001 (PowerShell)
+    report_ref: "§4.2.3 (pp. 47-48), §5.2.1-5.2.2 (pp. 67-68)"
+    severity: critical
+    logsource:
+      product: windows_host
+      service: process_creation
+      event_id: 4688
+    detection:
+      selection:
+        parent_process:
+          - httpd.exe
+          - php-cgi.exe
+          - w3wp.exe
+          - apache2
+        child_process:
+          - powershell.exe
+          - cmd.exe
+          - wscript.exe
+          - mshta.exe
+        outcome: success
+      boundary_note: >
+        Evaluated independently from CVE-2022-0441. Confirms host-level execution
+        attempt/activity beyond the WordPress application boundary.
+
+  - id: R4
+    title: Privileged Active Directory Sign-In from Unapproved Zone
+    layer: Active Directory
+    mitre_tactic: TA0008 (Lateral Movement)
+    mitre_technique: T1550.002 (Pass the Hash)
+    report_ref: "§4.4.2 (pp. 58-59), §5.2.3 (pp. 68-69)"
+    severity: critical
+    logsource:
+      product: windows_ad
+      service: security
+      event_id: 4624
+    detection:
+      selection:
+        event_type: directory_sign_in
+        privilege_tier: domain_admin
+        outcome: success
+      filter_approved_origin:
+        source_zone:
+          - admin_station
+      condition: selection and not filter_approved_origin
+
+  - id: R5
+    title: Domain Controller Directory Snapshot or Anomalous Kerberos Ticket
+    layer: Active Directory
+    mitre_tactic: TA0006 / TA0003 (Credential Access / Persistence)
+    mitre_technique: T1003.003 (NTDS) / T1558.001 (Golden Ticket)
+    report_ref: "§4.5 (pp. 60-63), §5.2.3 (p. 69)"
+    severity: critical
+    logsource:
+      product: windows_ad
+      service: security
+      event_ids:
+        - 4688
+        - 4769
+    detection:
+      selection_dc_snapshot:
+        host_role: domain_controller
+        event_type: volume_shadow_create
+        change_ticket_present: false
+        outcome: success
+      selection_kerberos_anomaly:
+        host_role: domain_controller
+        event_type: kerberos_tgs_request
+        event_id: 4769
+        outcome: success
+        anomaly: ticket_lifetime_hours > 10 or encryption_type == RC4
+      condition: selection_dc_snapshot or selection_kerberos_anomaly

@@ -1,0 +1,30 @@
+{
+  "metadata": {
+    "profile": "synthetic_hardened_target",
+    "synthetic_fixture": true,
+    "live_lab_retest": false,
+    "note": "Synthetic target configuration representing all proposed controls in verification.md (C1-C6)."
+  },
+  "wordpress": {
+    "masterstudy_lms_installed": true,
+    "masterstudy_lms_version": "2.7.6",
+    "disallow_file_edit": true,
+    "unapproved_admin_accounts": 0
+  },
+  "web_host": {
+    "service_runs_as_admin": false,
+    "script_interpreter_spawn_restricted": true
+  },
+  "network_and_endpoints": {
+    "dmz_to_lan_admin_ports_blocked": true,
+    "mshta_wscript_restricted_for_standard_users": true
+  },
+  "active_directory": {
+    "laps_enabled": true,
+    "routine_users_in_domain_admins": 0,
+    "privileged_sign_in_restricted_to_admin_station": true
+  },
+  "monitoring": {
+    "siem_rules_enabled": ["R1", "R2", "R3", "R4", "R5"]
+  }
+}
