@@ -1,6 +1,8 @@
-# NT205 | WordPress and Active Directory security case study
+# NT205 | WordPress and Active Directory proof of concept
 
 **Phạm Hùng Cường · Group 12 · Authorized university lab**
+
+**[Review the lab evidence and try the offline detection PoC](POC.md)** · [Synthetic event log](events.csv) · [Alert results](alerts.csv)
 
 We tested how far a WordPress access-control failure could affect a simulated enterprise network. The group documented three distinct outcomes.
 
